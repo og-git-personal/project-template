@@ -1,0 +1,49 @@
+# --- 1. SECRETS (CRITICAL) ---
+# Never upload these. They hold your money/keys.
+.mcp.json
+.env
+.env.local
+.env.production
+.claude/settings.local.json
+keys/
+secrets/
+
+# --- 2. DEPENDENCIES (HEAVY) ---
+# These are massive library folders we can re-download.
+node_modules/
+venv/
+.venv/
+__pycache__/
+dist/
+build/
+*.egg-info/
+
+# --- 3. SYSTEM JUNK ---
+# Annoying files created by Mac/Windows
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+
+# --- 4. CLAUDE & IDE SETTINGS ---
+# Personal settings that shouldn't force others to use your style
+.vscode/
+.idea/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- 5. PLAYWRIGHT & TESTING ARTIFACTS ---
+# Playwright generates videos/screenshots/reports we don't need in Git
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# --- 6. DATA (OPTIONAL) ---
+# If you have massive CSVs you don't want on GitHub, uncomment the line below:
+# *.csv

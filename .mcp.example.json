@@ -1,0 +1,70 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "cwd": "PASTE_CWD_HERE"
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "PASTE_KEY_HERE"
+      }
+    },
+    "perplexity": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "server-perplexity-ask"
+      ],
+      "env": {
+        "PERPLEXITY_API_KEY": "PASTE_KEY_HERE"
+      }
+    },
+    "apify": {
+      "command": "npx",
+      "args": [
+        "@apify/actors-mcp-server",
+        "--enable-adding-actors"
+      ],
+      "env": {
+        "APIFY_TOKEN": "PASTE_KEY_HERE"
+      }
+    },
+    "dataforseo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "dataforseo-mcp-server"
+      ],
+      "env": {
+        "DATAFORSEO_USERNAME": "PASTE_USERNAMe_HERE",
+        "DATAFORSEO_PASSWORD": "PASTE_PASSWORD_HERE"
+      }
+    },
+    "glif": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@glifxyz/glif-mcp-server"
+      ],
+      "env": {
+        "GLIF_API_TOKEN": "PASTE_KEY_HERE"
+      }
+    },
+    "canva-design": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@latest",
+        "https://mcp.canva.com/mcp"
+      ]
+    }
+  }
+}
