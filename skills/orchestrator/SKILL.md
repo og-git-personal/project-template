@@ -44,6 +44,7 @@ Skip the orchestrator when:
 | **newsletter** | Creates newsletter editions | Content, format type, voice | Publication-ready newsletter |
 | **email-sequences** | Builds sequences that convert | Lead magnet, offer, voice profile | Welcome/nurture/conversion sequences |
 | **content-atomizer** | Turns 1 piece into many | Blog post, newsletter, or video | Platform-native social assets |
+| **x-algo** | Optimizes X/Twitter posts for algorithm | Post content OR topic, optional voice | Algorithm-scored posts, optimization feedback |
 
 ### Skill Dependencies
 
@@ -63,7 +64,8 @@ EXECUTION LAYER (requires strategy inputs)
 └── email-sequences (needs lead-magnet, positioning, voice)
 
 DISTRIBUTION LAYER (transforms execution outputs)
-└── content-atomizer (needs content to atomize)
+├── content-atomizer (needs content to atomize)
+└── x-algo (optimizes X/Twitter content)
 ```
 
 ---
@@ -80,7 +82,8 @@ B) Generate leads / build email list
 C) Convert leads to customers
 D) Build authority / thought leadership
 E) Launch something new
-F) Not sure / all of the above
+F) Grow on X/Twitter specifically
+G) Not sure / all of the above
 ```
 
 **Routing:**
@@ -89,7 +92,8 @@ F) Not sure / all of the above
 - C → positioning-angles → direct-response-copy → email-sequences
 - D → brand-voice → newsletter OR seo-content
 - E → Full launch sequence
-- F → Continue to Question 2
+- F → x-algo (with brand-voice and positioning-angles first if missing)
+- G → Continue to Question 2
 
 ### Question 2: What do you already have?
 
@@ -349,6 +353,30 @@ content   response   existing]
 
 ---
 
+### Workflow 7: "I Want to Grow on X/Twitter"
+
+**Situation:** Want to build audience and reach on X/Twitter specifically.
+
+**Sequence:**
+```
+1. brand-voice (if not defined)
+   └── Define how content should sound
+   └── Output: Voice profile
+
+2. positioning-angles (if not clear)
+   └── Find differentiated angle
+   └── Output: Unique positioning for X presence
+
+3. x-algo
+   └── Generate algorithm-optimized posts
+   └── Input: Voice profile, positioning angle, topics
+   └── Output: Posts optimized for Phoenix weighted scorer
+```
+
+**Timeline:** 1 week for foundation, then ongoing optimization
+
+---
+
 ## State Tracking
 
 After each skill runs, record:
@@ -413,6 +441,23 @@ When routing to a skill, provide:
 **After this skill:** Route to direct-response-copy for landing page
 ```
 
+### Example Handoff to x-algo
+
+```
+## Orchestrator Handoff
+
+**Goal:** Grow X/Twitter presence for AI consulting brand
+**Current state:** Has brand voice, has positioning
+**This skill's job:** Generate algorithm-optimized posts that maximize reach
+
+**Inputs available:**
+- Brand voice: Yes (contrarian, systems-focused, anti-hype)
+- Positioning: Yes ("Build systems that compound")
+- Topic: AI marketing automation
+
+**After this skill:** Content ready to post, or feed to content-atomizer for multi-platform distribution
+```
+
 ---
 
 ## Quick Routing Reference
@@ -429,6 +474,7 @@ When routing to a skill, provide:
 | Fix messaging | positioning-angles | direct-response-copy | — | — |
 | Convert subscribers | email-sequences | — | — | — |
 | Maximize distribution | content-atomizer | — | — | — |
+| Grow on X/Twitter | brand-voice | positioning-angles | x-algo | — |
 
 ### By What's Missing
 
@@ -443,6 +489,7 @@ When routing to a skill, provide:
 | Don't have email editions | newsletter |
 | Don't have email sequences | email-sequences |
 | Don't have social distribution | content-atomizer |
+| Don't have X/Twitter strategy | x-algo |
 
 ---
 
@@ -514,6 +561,7 @@ Not all information should flow between skills. Use this framework:
 FULL CONTEXT (pass everything)
 ├── brand-voice → ALL other skills (voice should be consistent)
 ├── positioning-angles → direct-response-copy (need the angle)
+├── positioning-angles → x-algo (angle informs content direction)
 └── keyword-research → seo-content (need the targets)
 
 LIGHT CONTEXT (pass summary only)
