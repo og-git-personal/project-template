@@ -11,6 +11,8 @@ secrets/
 # --- 2. DEPENDENCIES (HEAVY) ---
 # These are massive library folders we can re-download.
 node_modules/
+package.json
+package-lock.json
 venv/
 .venv/
 __pycache__/
@@ -47,3 +49,8 @@ playwright/.cache/
 # --- 6. DATA (OPTIONAL) ---
 # If you have massive CSVs you don't want on GitHub, uncomment the line below:
 # *.csv
+
+# --- 7. OUTPUT & RESEARCH ---
+# Temporary working folders
+output/
+research/
